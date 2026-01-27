@@ -1,0 +1,19 @@
+.card {
+  margin: 0 auto 120px auto;
+  border: 2px solid #333;
+  width: 20%;
+  
+}
+
+
+.container {
+  padding: 20px 16px;
+}
+
+.sosial {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 10px 0;
+    font-size: 30px;
+}
