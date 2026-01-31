@@ -9,8 +9,34 @@ let reactJs = document.querySelector("#reactJs");
 let typeScript = document.querySelector("#typeScript");
 let uploadImage = document.querySelector("#uploadImage");
 
-let apa_yg_kecek = '';
-submitExample.addEventListener("submit", function(){
+function tampilkanData() {
+  const projectList = document.getElementById("projectList");
+  projectList.innerHTML = ""; // reset biar ga dobel
+
+  const data = JSON.parse(localStorage.getItem("projects")) || [];
+
+  data.forEach((item, index) => {
+    projectList.innerHTML += `
+      <div class="card" style="width: 13rem;">
+         <img src="${item.gambar}" class="card-img-top" alt="">
+      <div class="card-body">
+        <h3>${item.nama}</h3>
+        <p><b>Mulai:</b> ${item.mulai}</p>
+        <p><b>Selesai:</b> ${item.selesai}</p>
+        <p><b>Teknologi:</b> ${item.teknologi}</p>
+                    <a href="detail.html?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+        <hr>
+      </div>
+    `;
+  });
+}
+
+
+submitExample.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let apa_yg_kecek = '';
+
     if(nodejs.checked){
         apa_yg_kecek  += ' nodejs ,'
     }
@@ -26,13 +52,6 @@ submitExample.addEventListener("submit", function(){
         apa_yg_kecek += 'typescript'
     }
 
-    console.log(`Nama Project ${exampleprojectname.value}`);
-    console.log(`project dibuat ${startDate.value}`)
-    console.log(`project selesai ${endDate.value}`)
-    console.log(` deskripsinya "${description.value}"`)
-    console.log(`teknologi yang gigunakan ${apa_yg_kecek}`)
-    console.log(`${uploadImage.value}`)
-
        let dataBaru = {
         nama: exampleprojectname.value,
         mulai: startDate.value,
@@ -42,17 +61,13 @@ submitExample.addEventListener("submit", function(){
         gambar: uploadImage.value
     };
 
-    console.log(dataBaru);
+     let datalama = JSON.parse(localStorage.getItem("projects")) || [];
 
+       datalama.push(dataBaru)
 
-
-    let teks ="";
-
-    for(let key in dataBaru){
-        teks += dataBaru[key] + "\n";
-    }
-    document.getElementById("output").innerText = teks;
-
+     localStorage.setItem("projects", JSON.stringify(datalama));
+     
+      tampilkanData();
 
 
 })
