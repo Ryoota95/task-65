@@ -8,15 +8,25 @@ let nextjs = document.querySelector("#nextJs");
 let reactJs = document.querySelector("#reactJs");
 let typeScript = document.querySelector("#typeScript");
 let uploadImage = document.querySelector("#uploadImage");
+let searchInput = document.querySelector("#searchInput");
 
-function tampilkanData() {
+
+function tampilkanData(keyword = "") {
   const projectList = document.getElementById("projectList");
-  projectList.innerHTML = ""; // reset biar ga dobel
+  projectList.innerHTML = "";
 
   const data = JSON.parse(localStorage.getItem("projects")) || [];
 
-  data.forEach((item, index) => {
-    projectList.innerHTML += `
+  
+  const filteredData = data.filter(item =>
+    item.nama.toLowerCase().includes(keyword.toLowerCase())
+  );
+
+  
+    projectList.innerHTML = filteredData.map((item, index) => {
+      return `
+      
+     <div class="col-md-4 col-sm-6"> 
       <div class="card" style="width: 13rem;">
          <img src="${item.gambar}" class="card-img-top" alt="">
       <div class="card-body">
@@ -24,12 +34,16 @@ function tampilkanData() {
         <p><b>Mulai:</b> ${item.mulai}</p>
         <p><b>Selesai:</b> ${item.selesai}</p>
         <p><b>Teknologi:</b> ${item.teknologi}</p>
-                    <a href="detail.html?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+        <a href="detail.html?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
         <hr>
       </div>
+      </div>
+      </div>
     `;
-  });
+    }).join("");
 }
+
+tampilkanData();
 
 
 submitExample.addEventListener("submit", function(e){
@@ -71,4 +85,12 @@ submitExample.addEventListener("submit", function(e){
 
 
 })
+
+ searchInput.addEventListener("input", function () {
+  tampilkanData(this.value);
+});
+searchInput.value = "";
+tampilkanData();
+
+
 
