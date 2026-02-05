@@ -22,6 +22,10 @@ app.get("/project", (req, res) => {
     res.render("project")
 });
 
+app.get("/detail", (req, res) => {
+    res.render("detail")
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });

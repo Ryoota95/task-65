@@ -34,7 +34,7 @@ function tampilkanData(keyword = "") {
         <p><b>Mulai:</b> ${item.mulai}</p>
         <p><b>Selesai:</b> ${item.selesai}</p>
         <p><b>Teknologi:</b> ${item.teknologi}</p>
-        <a href="detail.html?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+        <a href="detail?id=${index}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
         <hr>
       </div>
       </div>
