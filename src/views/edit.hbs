@@ -1,0 +1,10 @@
+<h2>Edit Project</h2>
+<form action="/project/update/{{project.id}}" method="POST">
+  <input type="text" name="nama" value="{{project.nama}}" placeholder="Nama" required><br>
+  <input type="date" name="mulai" value="{{project.mulai}}" required><br>
+  <input type="date" name="selesai" value="{{project.selesai}}" required><br>
+  <textarea name="deskripsi" placeholder="Deskripsi">{{project.deskripsi}}</textarea><br>
+  <input type="text" name="teknologi" value="{{project.teknologi}}" placeholder="Teknologi"><br>
+  <input type="text" name="gambar" value="{{project.gambar}}" placeholder="Gambar URL"><br>
+  <button type="submit">Update</button>
+</form>

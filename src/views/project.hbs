@@ -33,34 +33,34 @@
     <div class="box">
         <div class="container">
     <h1 class="text-center">ADD MY PROJECT</h1>
-<form id="submitExample"  action="#"  class="d-flex" style="flex-direction: column">
+<form id="/project"  method="post" action="/project"  class="d-flex" style="flex-direction: column">
   <div>
-    <label>projectName</label>
-    <input type="text" class="form-control" id="exampleprojectname">
+    <label><strong>ProjectName</strong></label>
+    <input type="text" class="form-control" id="exampleprojectname" name="nama">
     
   </div>
   <div class="mb-3">
-    <label for="startDate" class="form-label">Start Date</label>
-    <input type="date" class="form-control" id="startDate" />
+    <label for="startDate" class="form-label"><strong>Start Date</strong></label>
+    <input type="date" class="form-control" id="startDate" name="mulai"/>
   </div>
   <div class="mb-3">
-    <label for="endDate" class="form-label">End Date</label>
-    <input type="date" class="form-control" id="endDate"/>
-    <label for="description" class="form-label">description</label>
-    <input type="text" class="form-control" id="description"/>
+    <label for="endDate" class="form-label"><strong>End Date</strong></label>
+    <input type="date" class="form-control" id="endDate" name="selesai"/>
+    <label for="description" class="form-label"><strong>Description</strong></label>
+    <input type="text" class="form-control" id="description" name="deskripsi"/>
     
-    <label for="teknologies" class="form-label">Teknologies</label>
-    <input type="checkbox" id="nodejs" value="nodejs" >
-    <label><small>node js</small></label>
-      <input type="checkbox" id="nextJs" value="nextJs" >
-    <label><small>nextJs</small></label>
-      <input type="checkbox" id="reactJs" value="reactJs" >
-    <label><small>reactJs</small></label>
-      <input type="checkbox" id="typeScript" value="typeScript" >
+    <label for="teknologies" class="form-label"><strong>Teknologies</strong></label><br>
+    <input type="checkbox" id="nodejs" value="nodejs" name="teknologi" >
+    <label><small>Node js</small></label>
+      <input type="checkbox" id="nextJs" value="nextJs"  name="teknologi" >
+    <label><small>NextJs</small></label><br>
+      <input type="checkbox" id="reactJs" value="reactJs"  name="teknologi">
+    <label><small>ReactJs</small></label>
+      <input type="checkbox" id="typeScript" value="typeScript"  name="teknologi">
     <label><small>TypeScript</small></label>
      <div class="mb-3 pt-2">
-              <label for="uploadImage" class="form-label">Upload Image</label>
-              <input type="text" class="form-control" id="uploadImage" />
+              <label for="uploadImage" class="form-label"><strong>Upload Image</strong></label>
+              <input type="text" class="form-control" id="uploadImage" name="gambar" />
             </div>
      <input type="submit" class="btn btn-primary" value="submit me">
    </div>
@@ -68,15 +68,37 @@
    <h1 class="text-center">MY PROJECT</h1>
    <input type="text" id="searchInput" class="form-control mb-3" placeholder="Cari project..."></input>
    
-  </form>
+ 
   
    <div class="container mt-4">
-      <div id="projectList" class="row g-3">
+      <div id="hasilproject" class="row g-3">
+
+        {{#each projects}} 
+         <div class="col-md-4 col-sm-6"> 
+      <div class="card" style="width: 13rem;">
+         <img src="{{this.gambar}}" class="card-img-top" alt="">
+      <div class="card-body">
+        <h3>{{this.nama}}</h3>
+        <p><b>Mulai:</b> {{this.mulai}}</p>
+        <p><b>Selesai:</b> {{this.selesai}}</p>
+        <p><b>Teknologi:</b> {{this.teknologi}}</p>
+         <a href="/project/edit/{{id}}">Edit</a><br>
+        <a href="detail?id={{this.id}}" style="color: blue; font-size: 20px; margin-right: 20px;">Lihat Project</a>
+        <a href="/project/delete/{{id}}" onclick="return confirm('kamu yakin mau hapus ini?')">Delete</a>
+        <hr>
+      </div>
+      </div>
+      </div>
+  {{/each}}        
+        
+ 
+
+
 
       </div>
       </div>
   </div>
 </div>
+ </form>
 
-<script src="../assets/js/sc.js"></script>
 </body>
