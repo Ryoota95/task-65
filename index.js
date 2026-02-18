@@ -1,5 +1,9 @@
 import express from "express";
 import { Client } from "pg";
+import session from "express-session";
+
+
+
 
 const db = new Client({
   user: 'postgres',
@@ -21,6 +25,13 @@ app.use(express.json())
 app.post("/project", handleproject)
 
 
+app.use(
+  session({
+    secret: "secret123",
+    resave: false,
+    saveUninitialized: true,
+  })
+);
 
 
 app.get("/home", (req, res) => {
@@ -34,7 +45,7 @@ app.get("/contact", (req, res) => {
 
 
 //GET
-app.get("/project", async (req, res) => {
+app.get("/project", authMiddleware, async (req, res) => {
   const result = await db.query(`
     SELECT 
       id,
@@ -123,7 +134,7 @@ app.post("/project/update/:id", async (req, res) => {
     const { id } = req.params;
     let { nama, mulai, selesai, deskripsi, teknologi, gambar } = req.body;
 
-    // Kalau teknologi array, gabungkan jadi string
+    
     if (Array.isArray(teknologi)) teknologi = teknologi.join(", ");
 
     await db.query(
@@ -135,6 +146,63 @@ app.post("/project/update/:id", async (req, res) => {
 
     res.redirect("/project");
 });
+
+//register
+
+app.get("/register", (req, res) => {
+  res.render("register");
+});
+app.post("/register", async (req, res) => {
+  const { name, email } = req.body;
+
+  const query = `
+    INSERT INTO users (name, email)
+    VALUES ($1, $2)
+  `;
+
+  try {
+    await db.query(query, [name, email]);
+    res.redirect("/login");
+  } catch (error) {
+    res.send("Email sudah terdaftar!");
+  }
+});
+
+//post
+app.get("/login", (req, res) => {
+  res.render("login");
+});
+app.post("/login", async (req, res) => {
+  const { name, email } = req.body;
+
+  const result = await db.query(
+    "SELECT * FROM users WHERE name = $1 AND email = $2",
+    [name, email]
+  );
+
+  if (result.rows.length === 0) {
+    return res.send("User tidak ditemukan");
+  }
+
+  const user = result.rows[0];
+
+  // simpan session
+  req.session.user = {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+  };
+
+  res.redirect("/project");
+});
+
+//protect
+function authMiddleware(req, res, next) {
+  if (!req.session.user) {
+    return res.redirect("/login");
+  }
+  next();
+}
 
 
 
